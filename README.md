@@ -79,7 +79,7 @@ SQLite (resq_local.sqlite3)   ·   optional read-only MAVLink thread → PX4 fli
 You need **Python 3**. Nothing else is required for the core features.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ResQ-Drone-Monitoring-System.git
+git clone https://github.com/OmBhandari47/ResQ-Drone-Monitoring-System.git
 cd ResQ-Drone-Monitoring-System
 python server.py          # Windows: py server.py, or double-click run_local.bat
 ```
@@ -162,13 +162,7 @@ run_local.sh / .bat     Start scripts
 - Run telemetry trials on a Holybro X500 v2, Pixhawk 6C and PX4 setup.
 - Add terrain- and wind-aware routing, user accounts, a shared database and scored training scenarios.
 
-## Team
 
-- **Om Bhandari:** system architecture, dispatch engine, A\* route planner, integration and testing
-- **Sahil Lagad:** backend server, SQLite database, REST API, MAVLink module, unit tests, documentation
-- **Amol Dodmani:** offline maps, place index, SVG map renderer and map interactions
-
-**Guide:** Dr. Hyder Ali Hingoliwala, Department of Computer Science & Engineering, MIT School of Computing, MIT Art, Design and Technology University, Pune (2026–27)
 
 ## Acknowledgements
 

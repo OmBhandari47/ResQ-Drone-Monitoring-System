@@ -174,7 +174,10 @@ class Handler(BaseHTTPRequestHandler):
     def serve_file(self, target):
         import mimetypes
         data = target.read_bytes()
-        mime = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+        # Fixed types for the app files: some Windows setups map .js to text/plain in the
+        # registry, and browsers refuse such scripts because of the nosniff header.
+        fixed = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json"}
+        mime = fixed.get(target.suffix.lower()) or mimetypes.guess_type(str(target))[0] or "application/octet-stream"
         if mime.startswith("text/") or mime in ("application/javascript", "application/json"):
             mime += "; charset=utf-8"
         self.send_response(200)

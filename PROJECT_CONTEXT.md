@@ -22,7 +22,7 @@ ResQ Logistics covers this coordination and planning layer. It is designed to co
 
 | Layer | Technology | Notes |
 |---|---|---|
-| Frontend | **HTML5, CSS3, vanilla JavaScript (ES2020+)** | One file, `index.html`. No framework and no build step. |
+| Frontend | **HTML5, CSS3, vanilla JavaScript (ES2020+)** | `index.html` (structure), `styles.css`, `app.js` (logic) and `map_data.js` (generated map data). No framework and no build step. |
 | Location search | **Embedded offline place index** (`GAZETTEER`) | Localities, hospitals, clinics, schools, colleges, police/fire stations, railway/bus stations extracted once from OpenStreetMap (Overpass) per city bounds. Autocomplete + nearest-place lookup run in the browser. |
 | Maps | **Inline SVG** rendering + **embedded offline vector maps** (base64 SVG data URIs) | Street-level maps for 13 cities plus an India overview drawn as a schematic SVG. Map data was extracted from **OpenStreetMap** via the Overpass API ahead of time, then embedded in the file. The app makes **no tile-server or geocoding requests at runtime**. Attribution: "© OpenStreetMap contributors". |
 | Pathfinding | **A\* search** (custom JavaScript implementation) + **line-of-sight path smoothing** | Binary min-heap priority queue, 8-neighbour grid, Haversine heuristic. |
@@ -40,7 +40,10 @@ Design system: clean dashboard UI using Inter / Segoe UI / Roboto / Arial. CSS v
 
 ```
 ResQ_Logistics_Project/
-├── index.html              # Whole frontend: UI, CSS, JS, embedded offline maps (~12.9 MB, mostly map data)
+├── index.html              # Page structure (loads the three files below)
+├── styles.css              # Styling and responsive layout
+├── app.js                  # Frontend logic: search, A*, scheduler, map rendering, live board
+├── map_data.js             # Generated offline maps + place index (~13.5 MB, OpenStreetMap, ODbL)
 ├── server.py               # Python HTTP server + REST API + SQLite persistence (~15 KB)
 ├── mavlink_readonly.py     # Optional read-only MAVLink telemetry receiver (~6 KB)
 ├── test_server.py          # Backend unit tests (5 test groups)
@@ -255,7 +258,7 @@ app_store(key TEXT PK, value_json TEXT, updated_at TEXT)
 - Mobile app for field volunteers. SMS/IVR request intake.
 
 ## 14. Key design decisions (useful for viva/review questions)
-- **Vanilla JS, single file**: no build tools, runs offline, easy to demo anywhere.
+- **Vanilla JS, no build step**: plain files (HTML, CSS, JS and a generated data file), runs offline, easy to demo anywhere.
 - **Offline embedded maps**: disaster areas often lack internet, and this respects OSM tile-usage policy. That's why there are no runtime tile calls.
 - **Standard-library Python backend**: zero dependencies for the core features, easy to set up on lab machines.
 - **SQLite + localStorage fallback**: data survives a reload, and the app still works without the server.
@@ -267,7 +270,7 @@ app_store(key TEXT PK, value_json TEXT, updated_at TEXT)
 - **Offline place index instead of a geocoding API**: works without internet in disaster zones and respects OSM Nominatim usage policy.
 
 ## 15. Instructions for an AI assistant reading this
-- The code lives in `index.html` (frontend, with large base64 map data you should not reprint), `server.py`, `mavlink_readonly.py` and `test_server.py`.
+- The code lives in `index.html`, `styles.css`, `app.js` (frontend logic), `map_data.js` (large base64 map data you should not reprint), `server.py`, `mavlink_readonly.py` and `test_server.py`.
 - Keep the existing fonts, colour scheme and layout. Use the word "drone", not "aircraft". "Water & food" stays one supply category.
 - Do not add external map tiles, geocoding or live-alert polling. Keep "© OpenStreetMap contributors" attribution.
 - Do not describe the app as "just a simulator". Also do not claim it controls real drones, receives live alerts, guarantees safe routes or contacts emergency services.

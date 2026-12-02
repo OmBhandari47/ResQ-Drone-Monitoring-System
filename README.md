@@ -52,7 +52,7 @@ These decisions are rarely practised. Many map tools also need internet, which o
 
 | Part | Technology |
 |---|---|
-| Frontend | HTML5, CSS3, vanilla JavaScript, SVG (single file, no build step) |
+| Frontend | HTML5, CSS3, vanilla JavaScript, SVG (no framework, no build step) |
 | Maps and place search | OpenStreetMap data extracted once with the Overpass API and embedded for offline use |
 | Algorithms | Haversine distance, A\* (8-neighbour grid, Haversine heuristic, binary heap), line-of-sight smoothing, earliest-finish greedy scheduling |
 | Backend | Python 3 standard library (`http.server`): REST API, input validation, mission state machine |
@@ -63,7 +63,7 @@ These decisions are rarely practised. Many map tools also need internet, which o
 ## Architecture
 
 ```
-Browser (index.html)
+Browser (index.html · styles.css · app.js · map_data.js)
   UI · offline SVG maps · place search · A* planner · sortie scheduler · live board · localStorage
         │  JSON over HTTP (same origin)
         ▼
@@ -137,7 +137,10 @@ pip install -r requirements.txt
 ## Project structure
 
 ```
-index.html              Whole frontend (UI, logic, embedded offline maps and place index)
+index.html              Page structure of the dashboard
+styles.css              Styling and responsive layout
+app.js                  Frontend logic: place search, A* planner, sortie scheduler, map rendering, live board
+map_data.js             Generated offline data: SVG street maps of 13 cities + place index (OpenStreetMap, ODbL)
 server.py               Python REST API + SQLite storage
 mavlink_readonly.py     Optional read-only MAVLink telemetry receiver
 test_server.py          Backend unit tests

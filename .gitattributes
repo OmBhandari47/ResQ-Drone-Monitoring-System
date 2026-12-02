@@ -1,0 +1,5 @@
+# map_data.js holds generated offline map data (SVG strings and the OpenStreetMap place index),
+# so GitHub's language bar should count only the hand-written code.
+map_data.js linguist-generated=true
+*.sh text eol=lf
+*.bat text eol=crlf
